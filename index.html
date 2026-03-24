@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cámara al Tocar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+      flex-direction: column;
+      text-align: center;
+    }
+    video {
+      border: 2px solid #333;
+      border-radius: 8px;
+      max-width: 90%;
+      margin-top: 20px;
+      display: none; /* Se muestra solo cuando empieza la cámara */
+    }
+    p {
+      color: #333;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <p>Toque</p>
+  <video id="video" autoplay playsinline></video>
+  <p id="errorMsg"></p>
+
+  <script>
+    const video = document.getElementById('video');
+    const errorMsg = document.getElementById('errorMsg');
+    let camaraActivada = false;
+
+    async function activarCamara() {
+      if (camaraActivada) return; // Evita múltiples activaciones
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+        video.style.display = 'block';
+        camaraActivada = true;
+      } catch (err) {
+        console.error(err);
+        errorMsg.textContent = 'No se pudo acceder a la cámara. Revisa permisos.';
+      }
+    }
+
+    // Detecta cualquier toque en la pantalla
+    document.body.addEventListener('touchstart', activarCamara, { once: true });
+
+    // Opcional: también funciona con click para desktop
+    document.body.addEventListener('click', activarCamara, { once: true });
+  </script>
+</body>
+</html>
